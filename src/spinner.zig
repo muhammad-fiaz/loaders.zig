@@ -215,7 +215,7 @@ pub const Spinner = struct {
                 .status = self.statusState,
             };
         }
-        const frame = self.config.frames[self.index % self.config.frames.len];
+        const frame = self.config.frames[@intCast(self.index % @as(u64, self.config.frames.len))];
         return .{
             .frameIndex = self.index,
             .frame = frame,
@@ -290,7 +290,7 @@ pub const Spinner = struct {
         const writer = terminal.stdoutWriter(self.io);
 
         if (self.config.frames.len == 0) return;
-        const frame = self.config.frames[self.index % self.config.frames.len];
+        const frame = self.config.frames[@intCast(self.index % @as(u64, self.config.frames.len))];
 
         var buf: [4096]u8 = undefined;
         var scratch: [64]u8 = undefined;
