@@ -22,15 +22,14 @@ zig-pkg/
 node_modules/
 
 # Local environment (never commit secrets)
-.env
 
 # OS files
 .DS_Store
 Thumbs.db
 
 # Editor files
-.vscode/
 .idea/
 *.swp
 *.swo
 *~
+config.bat

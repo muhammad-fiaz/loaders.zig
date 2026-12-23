@@ -13,9 +13,8 @@
 <a href="https://github.com/muhammad-fiaz/loaders.zig"><img src="https://img.shields.io/github/license/muhammad-fiaz/loaders.zig" alt="License"></a>
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/loaders.zig/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/loaders.zig?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-GitHub-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://hits.sh/muhammad-fiaz/loaders.zig/"><img src="https://hits.sh/muhammad-fiaz/loaders.zig.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 <p><em>A fast, high-performance terminal progress bar and spinner library for Zig.</em></p>
 
@@ -29,7 +28,7 @@
 `loaders.zig` is a production-oriented Zig library for animated spinners, progress bars, and multi-progress terminal UIs. It is designed for low overhead, clean output, and cross-platform terminal behavior on Linux, Windows, and macOS.
 
 > [!TIP]
-> loaders.zig uses [tint.zig](https://github.com/muhammad-fiaz/tint.zig) internally for color support — ANSI 4-bit, 256-color, RGB/TrueColor, HEX, HSL, HSV, CMYK, and 140+ named colors as owned `Sequence` values.
+> loaders.zig uses [tint.zig](https://github.com/muhammad-fiaz/tint.zig) internally for color support - ANSI 4-bit, 256-color, RGB/TrueColor, HEX, HSL, HSV, CMYK, and 140+ named colors as owned `Sequence` values.
 
 ---
 
@@ -44,7 +43,7 @@
 
 ## Installation
 
-### Option A — Stable Release (Recommended for Production)
+### Option A - Stable Release (Recommended for Production)
 
 For Zig 0.17.0+ (current release):
 
@@ -65,13 +64,13 @@ For Zig 0.16.0, use progress v0.0.6.
 For Zig 0.17.0+, use progress v0.0.7.
 ```
 
-### Option B — Nightly / Beta (Latest Main Branch)
+### Option B - Nightly / Beta (Latest Main Branch)
 
 ```bash
 zig fetch --save git+https://github.com/muhammad-fiaz/loaders.zig.git
 ```
 
-### Option C — Build from Source
+### Option C - Build from Source
 
 ```bash
 git clone https://github.com/muhammad-fiaz/loaders.zig.git
@@ -101,24 +100,24 @@ const std = @import("std");
 const loaders = @import("loaders");
 
 pub fn main() !void {
-    var threaded: std.Io.Threaded = .init_single_threaded;
-    const io = threaded.io();
-    const allocator = std.heap.page_allocator;
+ var threaded: std.Io.Threaded = .init_single_threaded;
+ const io = threaded.io();
+ const allocator = std.heap.page_allocator;
 
-    var bar = try loaders.ProgressBar.init(allocator, io, .{
-        .total = 100,
-        .style = .{ .filled = "#", .empty = "-" },
-        .template = "{bar} {percent}%",
-        .text = "Processing",
-    });
-    defer bar.deinit();
+ var bar = try loaders.ProgressBar.init(allocator, io, .{
+ .total = 100,
+ .style = .{ .filled = "#", .empty = "-" },
+ .template = "{bar} {percent}%",
+ .text = "Processing",
+ });
+ defer bar.deinit();
 
-    var i: u64 = 0;
-    while (i <= 100) : (i += 1) {
-        bar.setProgress(i);
-        loaders.sleepMs(io, 30);
-    }
-    bar.finish(.{ .newline = true });
+ var i: u64 = 0;
+ while (i <= 100) : (i += 1) {
+ bar.setProgress(i);
+ loaders.sleepMs(io, 30);
+ }
+ bar.finish(.{ .newline = true });
 }
 ```
 
@@ -126,9 +125,9 @@ pub fn main() !void {
 
 ```zig
 var sp = try loaders.Spinner.init(allocator, io, .{
-    .frames = &.{ "|", "/", "-", "\\" },
-    .template = "{frame} {text}",
-    .text = "Loading",
+ .frames = &.{ "|", "/", "-", "\\" },
+ .template = "{frame} {text}",
+ .text = "Loading",
 });
 defer sp.deinit();
 
@@ -147,14 +146,14 @@ var mb = try loaders.MultiBar.init(allocator, io, .{});
 defer mb.deinit();
 
 _ = try mb.addBar(.{
-    .total = 100,
-    .style = .{ .filled = "#", .empty = "-" },
-    .template = "Task A: {bar} {percent}%",
+ .total = 100,
+ .style = .{ .filled = "#", .empty = "-" },
+ .template = "Task A: {bar} {percent}%",
 });
 _ = try mb.addBar(.{
-    .total = 100,
-    .style = .{ .filled = "=", .empty = " " },
-    .template = "Task B: {bar} {percent}%",
+ .total = 100,
+ .style = .{ .filled = "=", .empty = " " },
+ .template = "Task B: {bar} {percent}%",
 });
 
 try mb.run();
@@ -179,7 +178,7 @@ mb.finishAll(.{ .newline = true });
 | **Pause/Resume** | Freeze and resume clocks and rendering |
 | **Callbacks** | `onTick`, `onFinish`, `onPause`, `onUnpause` hooks |
 | **Runtime Swaps** | Change style, frames, template, text, color at runtime |
-| **Color** | tint.zig — ANSI 4-bit, 256-color, RGB/TrueColor, HEX, HSL, HSV, CMYK, named colors |
+| **Color** | tint.zig - ANSI 4-bit, 256-color, RGB/TrueColor, HEX, HSL, HSV, CMYK, named colors |
 | **Template Engine** | `{bar}`, `{frame}`, `{percent}`, `{count}`, `{elapsed}`, `{eta}`, `{speed}`, `{color}`, `{reset}` |
 | **Windows UTF-8** | Automatic console code page setup for Unicode characters |
 
@@ -187,7 +186,7 @@ mb.finishAll(.{ .newline = true });
 
 ## Color
 
-Colors use [tint.zig](https://github.com/muhammad-fiaz/tint.zig) internally — pass `color.fg()` sequences or use convenience functions:
+Colors use [tint.zig](https://github.com/muhammad-fiaz/tint.zig) internally - pass `color.fg()` sequences or use convenience functions:
 
 ```zig
 // tint.zig color functions (Zig 0.17.0 Sequence API)
@@ -212,16 +211,16 @@ Colors can be updated at runtime with `bar.setColor(...)` / `sp.setColor(...)`.
 ```zig
 // Create
 var bar = try loaders.ProgressBar.init(allocator, io, .{
-    .total = 100,
-    .style = .{ .filled = "#", .empty = "-" },
-    .template = "{bar} {percent}%",
-    .text = "Processing",
-    .color = loaders.fg(.{ .ansi4 = .green }),  // green via tint.zig
-    .formatters = .{
-        .elapsed = formatElapsed,
-        .eta = formatEta,
-        .speed = formatSpeed,
-    },
+ .total = 100,
+ .style = .{ .filled = "#", .empty = "-" },
+ .template = "{bar} {percent}%",
+ .text = "Processing",
+ .color = loaders.fg(.{ .ansi4 = .green }), // green via tint.zig
+ .formatters = .{
+ .elapsed = formatElapsed,
+ .eta = formatEta,
+ .speed = formatSpeed,
+ },
 });
 defer bar.deinit();
 
@@ -251,11 +250,11 @@ bar.getStatus();                // .pending | .running | .paused | .finished | .
 ```zig
 // Create
 var sp = try loaders.Spinner.init(allocator, io, .{
-    .frames = &.{ "|", "/", "-", "\\" },
-    .template = "{frame} {text}",
-    .text = "Loading",
-    .color = loaders.fg(.{ .ansi4 = .blue }),  // blue via tint.zig
-    .threadMode = .auto,
+ .frames = &.{ "|", "/", "-", "\\" },
+ .template = "{frame} {text}",
+ .text = "Loading",
+ .color = loaders.fg(.{ .ansi4 = .blue }), // blue via tint.zig
+ .threadMode = .auto,
 });
 defer sp.deinit();
 
@@ -281,7 +280,7 @@ sp.getStatus();                 // .pending | .running | .finished | .failed
 
 ```zig
 var mb = try loaders.MultiBar.init(allocator, io, .{
-    .mode = .sequential,        // .sequential | .parallel
+ .mode = .sequential, // .sequential | .parallel
 });
 defer mb.deinit();
 
@@ -295,13 +294,13 @@ mb.finishAll(.{ .newline = true });
 
 ```zig
 var batch = try loaders.BatchRunner.init(allocator, io, .{
-    .mode = .sequential,
-    .show_overall_bar = true,
-    .overall_bar_config = .{
-        .total = 5,
-        .style = .{ .filled = "#", .empty = "-" },
-        .template = "Overall: {bar} {count}",
-    },
+ .mode = .sequential,
+ .show_overall_bar = true,
+ .overall_bar_config = .{
+ .total = 5,
+ .style = .{ .filled = "#", .empty = "-" },
+ .template = "Overall: {bar} {count}",
+ },
 });
 defer batch.deinit();
 
@@ -315,18 +314,18 @@ In parallel mode, use `getItemBar()` to drive per-item progress from the worker:
 
 ```zig
 const WorkerCtx = struct {
-    batch: *loaders.BatchRunner,
+ batch: *loaders.BatchRunner,
 };
 
 fn downloadWorker(item: DownloadItem, ctx: ?*anyopaque) void {
-    const c: *WorkerCtx = @ptrCast(@alignCast(ctx orelse return));
-    const bar = c.batch.getItemBar() orelse return;
-    var downloaded: u64 = 0;
-    while (downloaded < item.size) : (downloaded += 1) {
-        bar.setProgress(downloaded);
-        loaders.sleepMs(g_threaded.io(), 2);
-    }
-    bar.setProgress(item.size);
+ const c: *WorkerCtx = @ptrCast(@alignCast(ctx orelse return));
+ const bar = c.batch.getItemBar() orelse return;
+ var downloaded: u64 = 0;
+ while (downloaded < item.size) : (downloaded += 1) {
+ bar.setProgress(downloaded);
+ loaders.sleepMs(g_threaded.io(), 2);
+ }
+ bar.setProgress(item.size);
 }
 ```
 
@@ -337,8 +336,8 @@ var seq = try loaders.StepSequence.init(allocator, io, .{});
 defer seq.deinit();
 
 _ = try seq.addStep(.{ .name = "Install", .kind = .{ .spinner = .{
-    .frames = &.{ ".", "..", "..." },
-    .template = "{frame} Installing...",
+ .frames = &.{ ".", "..", "..." },
+ .template = "{frame} Installing...",
 } } });
 
 try seq.startStep(0);
@@ -376,27 +375,27 @@ For `{elapsed}`, `{eta}`, and `{speed}` tokens, provide formatter functions:
 
 ```zig
 fn formatElapsed(ns: u64, buf: []u8) []const u8 {
-    return loaders.formatNs(buf, ns);    // "MM:SS" or "HH:MM:SS"
+ return loaders.formatNs(buf, ns); // "MM:SS" or "HH:MM:SS"
 }
 
 fn formatEta(ns: u64, buf: []u8) []const u8 {
-    return loaders.formatNs(buf, ns);
+ return loaders.formatNs(buf, ns);
 }
 
 fn formatSpeed(perSec: f64, buf: []u8) []const u8 {
-    return loaders.formatRate(buf, perSec);  // "123.4/s"
+ return loaders.formatRate(buf, perSec); // "123.4/s"
 }
 
 var bar = try loaders.ProgressBar.init(allocator, io, .{
-    .total = 200,
-    .style = .{ .filled = "=", .empty = " ", .head = ">" },
-    .template = "{bar} {percent}% | Elapsed: {elapsed} ETA: {eta} | {speed}",
-    .width = 30,
-    .formatters = .{
-        .elapsed = formatElapsed,
-        .eta = formatEta,
-        .speed = formatSpeed,
-    },
+ .total = 200,
+ .style = .{ .filled = "=", .empty = " ", .head = ">" },
+ .template = "{bar} {percent}% | Elapsed: {elapsed} ETA: {eta} | {speed}",
+ .width = 30,
+ .formatters = .{
+ .elapsed = formatElapsed,
+ .eta = formatEta,
+ .speed = formatSpeed,
+ },
 });
 ```
 
@@ -475,3 +474,7 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 - **Repository**: https://github.com/muhammad-fiaz/loaders.zig
 - **Documentation**: https://muhammad-fiaz.github.io/loaders.zig/
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
